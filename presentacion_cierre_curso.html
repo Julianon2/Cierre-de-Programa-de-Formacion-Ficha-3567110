@@ -1,0 +1,1260 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cierre de Programa SENA - Ficha 3567110</title>
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <style>
+    :root {
+      --sena-green: #39A900;
+      --sena-green-dark: #007832;
+      --sena-blue: #00324D;
+      --sena-blue-light: #005682;
+      --sena-accent: #38bdf8;
+      
+      --bg-main: #0f172a;
+      --bg-card: rgba(30, 41, 59, 0.7);
+      --bg-card-solid: #1e293b;
+      --border-color: rgba(255, 255, 255, 0.1);
+      
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      
+      --approved-color: #10b981;
+      --approved-bg: rgba(16, 185, 129, 0.15);
+      
+      --failed-color: #ef4444;
+      --failed-bg: rgba(239, 68, 68, 0.15);
+      
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      
+      --transition: all 0.3s ease;
+    }
+
+    [data-theme="light"] {
+      --bg-main: #f1f5f9;
+      --bg-card: rgba(255, 255, 255, 0.85);
+      --bg-card-solid: #ffffff;
+      --border-color: rgba(0, 0, 0, 0.08);
+      
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      
+      --approved-bg: rgba(16, 185, 129, 0.12);
+      --failed-bg: rgba(239, 68, 68, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    /* Header & Navigation */
+    header {
+      background: rgba(0, 50, 77, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-color);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      padding: 0.75rem 1.5rem;
+    }
+
+    .nav-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+    }
+
+    .sena-badge {
+      background: var(--sena-green);
+      color: #fff;
+      font-weight: 800;
+      font-size: 1.1rem;
+      padding: 0.4rem 0.8rem;
+      border-radius: var(--radius-sm);
+      letter-spacing: 1px;
+      box-shadow: 0 4px 12px rgba(57, 169, 0, 0.3);
+    }
+
+    .brand-title {
+      color: #fff;
+      font-size: 1.1rem;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .brand-subtitle {
+      color: #94a3b8;
+      font-size: 0.8rem;
+      font-weight: 400;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .nav-tab-btn {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--border-color);
+      color: #fff;
+      padding: 0.5rem 1rem;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      font-size: 0.875rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: var(--transition);
+    }
+
+    .nav-tab-btn.active, .nav-tab-btn:hover {
+      background: var(--sena-green);
+      border-color: var(--sena-green);
+      box-shadow: 0 4px 12px rgba(57, 169, 0, 0.3);
+    }
+
+    .icon-btn {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--border-color);
+      color: #fff;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .icon-btn:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    /* Main Container */
+    main {
+      flex: 1;
+      max-width: 1400px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 1.5rem;
+    }
+
+    .tab-content {
+      display: none;
+      animation: fadeIn 0.4s ease forwards;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Banner Component */
+    .hero-banner {
+      background: linear-gradient(135deg, rgba(0, 50, 77, 0.95), rgba(0, 120, 50, 0.85)), url('https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=1600&q=80');
+      background-size: cover;
+      background-position: center;
+      border-radius: var(--radius-lg);
+      padding: 2.5rem 2rem;
+      margin-bottom: 2rem;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+      color: #fff;
+    }
+
+    .hero-banner::after {
+      content: '';
+      position: absolute;
+      top: 0; right: 0; bottom: 0; left: 0;
+      background: radial-gradient(circle at top right, rgba(57, 169, 0, 0.3), transparent 60%);
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 900px;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(57, 169, 0, 0.25);
+      border: 1px solid rgba(57, 169, 0, 0.5);
+      padding: 0.35rem 0.85rem;
+      border-radius: 50px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      margin-bottom: 1rem;
+      backdrop-filter: blur(4px);
+    }
+
+    .hero-title {
+      font-size: 2.2rem;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 0.75rem;
+    }
+
+    .hero-subtitle {
+      font-size: 1.1rem;
+      opacity: 0.9;
+      margin-bottom: 1.5rem;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      background: rgba(15, 23, 42, 0.6);
+      backdrop-filter: blur(8px);
+      padding: 1.25rem;
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .meta-item {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .meta-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #94a3b8;
+      margin-bottom: 0.25rem;
+    }
+
+    .meta-val {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #fff;
+    }
+
+    /* KPI Cards */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 2rem;
+    }
+
+    .kpi-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      backdrop-filter: blur(8px);
+      transition: var(--transition);
+    }
+
+    .kpi-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    .kpi-icon {
+      width: 54px;
+      height: 54px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      flex-shrink: 0;
+    }
+
+    .kpi-icon.total { background: rgba(56, 189, 248, 0.15); color: #38bdf8; }
+    .kpi-icon.approved { background: rgba(16, 185, 129, 0.15); color: #10b981; }
+    .kpi-icon.failed { background: rgba(239, 68, 68, 0.15); color: #ef4444; }
+    .kpi-icon.attendance { background: rgba(245, 158, 11, 0.15); color: #f59e0b; }
+
+    .kpi-info {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .kpi-num {
+      font-size: 1.8rem;
+      font-weight: 800;
+      line-height: 1.1;
+      color: var(--text-main);
+    }
+
+    .kpi-title {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      font-weight: 500;
+      margin-top: 0.25rem;
+    }
+
+    .kpi-sub {
+      font-size: 0.75rem;
+      color: var(--sena-green);
+      font-weight: 700;
+      margin-top: 0.2rem;
+    }
+
+    /* Charts Layout */
+    .charts-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    @media (max-width: 900px) {
+      .charts-row { grid-template-columns: 1fr; }
+    }
+
+    .chart-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 1.5rem;
+      backdrop-filter: blur(8px);
+    }
+
+    .chart-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.25rem;
+    }
+
+    .chart-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .chart-container {
+      position: relative;
+      height: 260px;
+      width: 100%;
+    }
+
+    /* Table Section */
+    .table-section {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 1.5rem;
+      backdrop-filter: blur(8px);
+    }
+
+    .table-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .filter-tabs {
+      display: flex;
+      gap: 0.5rem;
+      background: rgba(0, 0, 0, 0.2);
+      padding: 0.3rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-color);
+    }
+
+    .filter-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      padding: 0.4rem 0.9rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--sena-blue-light);
+      color: #fff;
+    }
+
+    .search-box {
+      position: relative;
+      min-width: 260px;
+    }
+
+    .search-box i {
+      position: absolute;
+      left: 1rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+    }
+
+    .search-input {
+      width: 100%;
+      background: rgba(0, 0, 0, 0.2);
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      padding: 0.55rem 1rem 0.55rem 2.5rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.875rem;
+      outline: none;
+      transition: var(--transition);
+    }
+
+    .search-input:focus {
+      border-color: var(--sena-green);
+      box-shadow: 0 0 0 3px rgba(57, 169, 0, 0.2);
+    }
+
+    .table-wrapper {
+      overflow-x: auto;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-color);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9rem;
+    }
+
+    th {
+      background: rgba(0, 50, 77, 0.9);
+      color: #fff;
+      font-weight: 700;
+      padding: 0.9rem 1rem;
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 0.85rem 1rem;
+      border-bottom: 1px solid var(--border-color);
+      color: var(--text-main);
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr:hover td {
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.35rem 0.75rem;
+      border-radius: 50px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .badge-approved {
+      background: var(--approved-bg);
+      color: var(--approved-color);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+    }
+
+    .badge-failed {
+      background: var(--failed-bg);
+      color: var(--failed-color);
+      border: 1px solid rgba(239, 68, 68, 0.3);
+    }
+
+    .progress-bar-container {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      min-width: 140px;
+    }
+
+    .progress-bar-bg {
+      flex: 1;
+      height: 8px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      border-radius: 10px;
+      transition: width 0.6s ease;
+    }
+
+    .progress-bar-fill.high { background: var(--approved-color); }
+    .progress-bar-fill.medium { background: #f59e0b; }
+    .progress-bar-fill.low { background: var(--failed-color); }
+
+    .progress-text {
+      font-size: 0.8rem;
+      font-weight: 700;
+      min-width: 45px;
+      text-align: right;
+    }
+
+    /* SLIDES PRESENTATION MODE */
+    .slides-container {
+      position: relative;
+      min-height: 580px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 3rem 2.5rem;
+      backdrop-filter: blur(12px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+    }
+
+    .slide-step {
+      display: none;
+      animation: slideIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .slide-step.active {
+      display: block;
+    }
+
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateX(20px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    .slide-title {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      border-bottom: 2px solid var(--sena-green);
+      padding-bottom: 0.75rem;
+    }
+
+    .slide-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 2.5rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .slide-btn {
+      background: var(--sena-blue-light);
+      color: #fff;
+      border: none;
+      padding: 0.75rem 1.5rem;
+      border-radius: var(--radius-sm);
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: var(--transition);
+    }
+
+    .slide-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .slide-btn:not(:disabled):hover {
+      background: var(--sena-green);
+      box-shadow: 0 4px 12px rgba(57, 169, 0, 0.4);
+    }
+
+    .slide-indicator {
+      font-weight: 700;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* Grid for Approved Cards in Slide */
+    .students-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1rem;
+      max-height: 380px;
+      overflow-y: auto;
+      padding-right: 0.5rem;
+    }
+
+    .student-card {
+      background: rgba(0, 0, 0, 0.2);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .student-card.approved { border-left: 4px solid var(--approved-color); }
+    .student-card.failed { border-left: 4px solid var(--failed-color); }
+
+    .student-name {
+      font-weight: 700;
+      font-size: 0.9rem;
+      line-height: 1.2;
+    }
+
+    .student-sub {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 0.2rem;
+    }
+
+    /* Print styles */
+    @media print {
+      header, .nav-actions, .filter-tabs, .search-box, .slide-controls {
+        display: none !important;
+      }
+      body { background: #fff !important; color: #000 !important; }
+      .tab-content { display: block !important; }
+      .chart-card, .kpi-card, .table-section, .hero-banner {
+        border: 1px solid #ccc !important;
+        box-shadow: none !important;
+        background: #fff !important;
+        color: #000 !important;
+      }
+      .meta-val, .hero-title, .kpi-num, th, td { color: #000 !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header Navigation -->
+  <header>
+    <div class="nav-container">
+      <div class="brand-logo">
+        <div class="sena-badge">SENA</div>
+        <div>
+          <div class="brand-title">Cierre de Programa de Formación</div>
+          <div class="brand-subtitle">Centro Agroempresarial y Desarrollo Pecuario del Huila</div>
+        </div>
+      </div>
+      <div class="nav-actions">
+        <button class="nav-tab-btn active" onclick="switchTab('dashboard')">
+          <i class="fa-solid fa-chart-pie"></i> Tablero General
+        </button>
+        <button class="nav-tab-btn" onclick="switchTab('slides')">
+          <i class="fa-solid fa-desktop"></i> Modo Presentación
+        </button>
+        <button class="icon-btn" onclick="toggleTheme()" title="Cambiar Tema">
+          <i class="fa-solid fa-moon" id="theme-icon"></i>
+        </button>
+        <button class="icon-btn" onclick="window.print()" title="Imprimir / Guardar PDF">
+          <i class="fa-solid fa-print"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main>
+    
+    <!-- TAB 1: DASHBOARD -->
+    <div id="tab-dashboard" class="tab-content active">
+      
+      <!-- Hero Banner -->
+      <div class="hero-banner">
+        <div class="hero-content">
+          <div class="hero-tag">
+            <i class="fa-solid fa-graduation-cap"></i> INFORME FINAL DE CIERRE DE CURSO
+          </div>
+          <h1 class="hero-title">INFORMÁTICA: MICROSOFT WORD, EXCEL E INTERNET</h1>
+          <p class="hero-subtitle">Resultados académicos, control de asistencia y juicios evaluativos del grupo.</p>
+          
+          <div class="meta-grid">
+            <div class="meta-item">
+              <span class="meta-label">Ficha de Caracterización</span>
+              <span class="meta-val">3567110</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label">Código del Programa</span>
+              <span class="meta-val">21730067 (v1)</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label">Fecha de Ejecución</span>
+              <span class="meta-val">16/07/2026 - 13/08/2026</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label">Regional / Centro</span>
+              <span class="meta-val">Huila (41) - CADPH (9525)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- KPI Cards -->
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-icon total">
+            <i class="fa-solid fa-users"></i>
+          </div>
+          <div class="kpi-info">
+            <span class="kpi-num">31</span>
+            <span class="kpi-title">Total Aprendices Inscritos</span>
+            <span class="kpi-sub">100% de la Matrícula</span>
+          </div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-icon approved">
+            <i class="fa-solid fa-user-check"></i>
+          </div>
+          <div class="kpi-info">
+            <span class="kpi-num">26</span>
+            <span class="kpi-title">Aprendices Aprobados</span>
+            <span class="kpi-sub">83.87% Tasa de Éxito</span>
+          </div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-icon failed">
+            <i class="fa-solid fa-user-xmark"></i>
+          </div>
+          <div class="kpi-info">
+            <span class="kpi-num">5</span>
+            <span class="kpi-title">No Aprobados / Deserción</span>
+            <span class="kpi-sub">16.13% Inasistencia</span>
+          </div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-icon attendance">
+            <i class="fa-solid fa-calendar-check"></i>
+          </div>
+          <div class="kpi-info">
+            <span class="kpi-num">8.13</span>
+            <span class="kpi-title">Asistencia Promedio</span>
+            <span class="kpi-sub">De 10 Sesiones Programadas</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Charts Row -->
+      <div class="charts-row">
+        <div class="chart-card">
+          <div class="chart-header">
+            <div class="chart-title">
+              <i class="fa-solid fa-chart-pie" style="color: var(--sena-green);"></i> Estado de Aprobación del Curso
+            </div>
+          </div>
+          <div class="chart-container">
+            <canvas id="approvalChart"></canvas>
+          </div>
+        </div>
+
+        <div class="chart-card">
+          <div class="chart-header">
+            <div class="chart-title">
+              <i class="fa-solid fa-chart-column" style="color: var(--sena-accent);"></i> Distribución de Asistencia
+            </div>
+          </div>
+          <div class="chart-container">
+            <canvas id="attendanceChart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Data Table -->
+      <div class="table-section">
+        <div class="table-controls">
+          <div class="filter-tabs">
+            <button class="filter-btn active" onclick="filterTable('all', this)">Todos (31)</button>
+            <button class="filter-btn" onclick="filterTable('APROBADO', this)">Aprobados (26)</button>
+            <button class="filter-btn" onclick="filterTable('NO APROBADO', this)">No Aprobados (5)</button>
+          </div>
+          <div class="search-box">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" id="searchInput" class="search-input" placeholder="Buscar por nombre o apellido..." onkeyup="searchTable()">
+          </div>
+        </div>
+
+        <div class="table-wrapper">
+          <table id="studentsTable">
+            <thead>
+              <tr>
+                <th>N°</th>
+                <th>Nombre Completo</th>
+                <th>Total Asistencias</th>
+                <th>Porcentaje</th>
+                <th>Estado Final</th>
+              </tr>
+            </thead>
+            <tbody id="tableBody">
+              <!-- JS rendered rows -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- TAB 2: SLIDES PRESENTATION MODE -->
+    <div id="tab-slides" class="tab-content">
+      <div class="slides-container">
+        
+        <!-- Slide 1 -->
+        <div class="slide-step active" id="slide-1">
+          <div class="slide-title">
+            <i class="fa-solid fa-award" style="color: var(--sena-green);"></i> Presentación de Cierre de Formación
+          </div>
+          <div style="text-align: center; padding: 2rem 1rem;">
+            <div style="background: var(--sena-green); color:#fff; display:inline-block; padding:0.5rem 1.2rem; border-radius:50px; font-weight:800; margin-bottom:1rem;">
+              SERVICIO NACIONAL DE APRENDIZAJE SENA
+            </div>
+            <h2 style="font-size: 2.4rem; font-weight: 800; margin-bottom: 1rem; color: var(--text-main);">
+              INFORMÁTICA: MICROSOFT WORD, EXCEL E INTERNET
+            </h2>
+            <p style="font-size: 1.2rem; color: var(--text-muted); max-width: 700px; margin: 0 auto 2rem;">
+              Informe oficial de culminación de competencias, juicios evaluativos y reporte final de asistencia.
+            </p>
+            <div style="display:flex; justify-content:center; gap:1.5rem; flex-wrap:wrap;">
+              <div style="background:rgba(255,255,255,0.05); padding:1rem 1.5rem; border-radius:12px; border:1px solid var(--border-color);">
+                <div style="color:var(--text-muted); font-size:0.8rem;">FICHA</div>
+                <div style="font-weight:800; font-size:1.3rem;">3567110</div>
+              </div>
+              <div style="background:rgba(255,255,255,0.05); padding:1rem 1.5rem; border-radius:12px; border:1px solid var(--border-color);">
+                <div style="color:var(--text-muted); font-size:0.8rem;">DURACIÓN</div>
+                <div style="font-weight:800; font-size:1.3rem;">10 Sesiones</div>
+              </div>
+              <div style="background:rgba(255,255,255,0.05); padding:1rem 1.5rem; border-radius:12px; border:1px solid var(--border-color);">
+                <div style="color:var(--text-muted); font-size:0.8rem;">CENTRO DE FORMACIÓN</div>
+                <div style="font-weight:800; font-size:1.1rem;">CADPH - Huila</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 2 -->
+        <div class="slide-step" id="slide-2">
+          <div class="slide-title">
+            <i class="fa-solid fa-list-check" style="color: var(--sena-accent);"></i> Ficha Técnica del Programa
+          </div>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin-top: 1rem;">
+            <div style="background: rgba(0,0,0,0.2); padding: 1.25rem; border-radius: 12px; border: 1px solid var(--border-color);">
+              <h4 style="color: var(--sena-green); margin-bottom: 0.5rem;"><i class="fa-solid fa-bookmark"></i> Denominación del Programa</h4>
+              <p style="font-size: 1.1rem; font-weight: 700;">Informática: Microsoft Word, Excel e Internet</p>
+            </div>
+            <div style="background: rgba(0,0,0,0.2); padding: 1.25rem; border-radius: 12px; border: 1px solid var(--border-color);">
+              <h4 style="color: var(--sena-green); margin-bottom: 0.5rem;"><i class="fa-solid fa-barcode"></i> Código y Versión</h4>
+              <p style="font-size: 1.1rem; font-weight: 700;">21730067 — Versión 1</p>
+            </div>
+            <div style="background: rgba(0,0,0,0.2); padding: 1.25rem; border-radius: 12px; border: 1px solid var(--border-color);">
+              <h4 style="color: var(--sena-green); margin-bottom: 0.5rem;"><i class="fa-solid fa-calendar-days"></i> Fechas de Formación</h4>
+              <p style="font-size: 1.1rem; font-weight: 700;">16/07/2026 al 13/08/2026</p>
+            </div>
+            <div style="background: rgba(0,0,0,0.2); padding: 1.25rem; border-radius: 12px; border: 1px solid var(--border-color);">
+              <h4 style="color: var(--sena-green); margin-bottom: 0.5rem;"><i class="fa-solid fa-location-dot"></i> Regional y Centro</h4>
+              <p style="font-size: 1.1rem; font-weight: 700;">41 Regional Huila - Centro Agroempresarial y Desarrollo Pecuario</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 3 -->
+        <div class="slide-step" id="slide-3">
+          <div class="slide-title">
+            <i class="fa-solid fa-chart-line" style="color: var(--sena-green);"></i> Resumen de Resultados Académicos
+          </div>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: center;">
+            <div>
+              <div style="margin-bottom: 1.5rem; background: var(--approved-bg); border-left: 5px solid var(--approved-color); padding: 1.25rem; border-radius: 8px;">
+                <div style="font-size: 2.2rem; font-weight: 800; color: var(--approved-color);">26 Aprendices (83.9%)</div>
+                <div style="font-weight: 700; font-size: 1.1rem; margin-top: 0.25rem;">Cumplieron satisfactoriamente los juicios de evaluación</div>
+                <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.5rem;">Asistencia constante entre 8 y 10 sesiones.</p>
+              </div>
+
+              <div style="background: var(--failed-bg); border-left: 5px solid var(--failed-color); padding: 1.25rem; border-radius: 8px;">
+                <div style="font-size: 2.2rem; font-weight: 800; color: var(--failed-color);">5 Aprendices (16.1%)</div>
+                <div style="font-weight: 700; font-size: 1.1rem; margin-top: 0.25rem;">No aprobaron por inasistencia / deserción</div>
+                <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.5rem;">Registraron entre 0 y 2 asistencias durante el curso.</p>
+              </div>
+            </div>
+            
+            <div style="background: rgba(0,0,0,0.2); padding: 1.5rem; border-radius: 16px; border: 1px solid var(--border-color); text-align: center;">
+              <h3 style="margin-bottom: 1rem;">Métrica Destacada</h3>
+              <div style="font-size: 4rem; font-weight: 900; color: var(--sena-green); line-height: 1;">17</div>
+              <div style="font-weight: 700; font-size: 1.2rem; margin-top: 0.5rem;">Aprendices con Asistencia Perfecta (100%)</div>
+              <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 0.5rem;">Más del 54% del grupo asistió a la totalidad de los encuentros formativos.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 4 -->
+        <div class="slide-step" id="slide-4">
+          <div class="slide-title">
+            <i class="fa-solid fa-user-check" style="color: var(--approved-color);"></i> Aprendices APROBADOS (26)
+          </div>
+          <div class="students-grid" id="approvedSlideGrid">
+            <!-- JS populated -->
+          </div>
+        </div>
+
+        <!-- Slide 5 -->
+        <div class="slide-step" id="slide-5">
+          <div class="slide-title">
+            <i class="fa-solid fa-user-xmark" style="color: var(--failed-color);"></i> Aprendices NO APROBADOS (5)
+          </div>
+          <div style="margin-bottom: 1rem; color: var(--text-muted);">
+            Reporte de aprendices que no alcanzaron el mínimo de horas de formación requeridas:
+          </div>
+          <div class="students-grid" id="failedSlideGrid">
+            <!-- JS populated -->
+          </div>
+        </div>
+
+        <!-- Slide 6 -->
+        <div class="slide-step" id="slide-6">
+          <div class="slide-title">
+            <i class="fa-solid fa-circle-check" style="color: var(--sena-green);"></i> Cierre Oficial y Conclusión
+          </div>
+          <div style="text-align: center; padding: 2rem 1rem;">
+            <div style="font-size: 3rem; color: var(--sena-green); margin-bottom: 1rem;">
+              <i class="fa-solid fa-certificate"></i>
+            </div>
+            <h2 style="font-size: 2rem; font-weight: 800; margin-bottom: 1rem;">
+              ¡Curso Finalizado con Éxito!
+            </h2>
+            <p style="font-size: 1.1rem; color: var(--text-muted); max-width: 750px; margin: 0 auto 2rem; line-height: 1.6;">
+              Se certifica la culminación de la Ficha <strong>3567110</strong> en la cual <strong>26 aprendices</strong> adquirieron y demostraron competencias clave en herramientas de ofimática (Microsoft Word, Excel) e Internet.
+            </p>
+            <div style="display:inline-block; border-top:2px dashed var(--border-color); padding-top:1.5rem; width:300px;">
+              <div style="font-weight:800; color:var(--text-main);">Instructor SENA</div>
+              <div style="font-size:0.85rem; color:var(--text-muted);">Centro Agroempresarial y Desarrollo Pecuario del Huila</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide Controls Footer -->
+        <div class="slide-controls">
+          <button class="slide-btn" id="prevBtn" onclick="changeSlide(-1)">
+            <i class="fa-solid fa-chevron-left"></i> Anterior
+          </button>
+          <div class="slide-indicator" id="slideIndicator">Diapositiva 1 de 6</div>
+          <button class="slide-btn" id="nextBtn" onclick="changeSlide(1)">
+            Siguiente <i class="fa-solid fa-chevron-right"></i>
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+  </main>
+
+  <script>
+    // Complete Dataset analyzed from Image & Excel
+    const studentsData = [
+      { no: 1, name: 'ALEDUEYNE', surname: 'FAJARDO GARCIA', attendance: 10, status: 'APROBADO' },
+      { no: 2, name: 'ANA SOFIA', surname: 'LONDOÑO TRUJILLO', attendance: 10, status: 'APROBADO' },
+      { no: 3, name: 'AUDRY NICOLL', surname: 'JOVEN RAYO', attendance: 10, status: 'APROBADO' },
+      { no: 4, name: 'AURA THALÍA', surname: 'MOTTA IÑIGUEZ', attendance: 10, status: 'APROBADO' },
+      { no: 5, name: 'BALNCA NATALID', surname: 'GIRONA MANQUILLO', attendance: 10, status: 'APROBADO' },
+      { no: 6, name: 'BRAYAN STEVEN', surname: 'RAMOS MOLINA', attendance: 9, status: 'APROBADO' },
+      { no: 7, name: 'DIANA IREIDY', surname: 'GUILOMBO SANCHEZ', attendance: 8, status: 'APROBADO' },
+      { no: 8, name: 'ERIKA YOVANA', surname: 'JARA GUILLERMO', attendance: 10, status: 'APROBADO' },
+      { no: 9, name: 'ESTEFANI', surname: 'RIVEROS CUELLAR', attendance: 10, status: 'APROBADO' },
+      { no: 10, name: 'EXLAIDA RUBY', surname: 'CASTILLO SANCHEZ', attendance: 10, status: 'APROBADO' },
+      { no: 11, name: 'GILMA YULIED', surname: 'QUINTERO CHARRY', attendance: 10, status: 'APROBADO' },
+      { no: 12, name: 'GREISSY DANIELA', surname: 'GAMBOA ESCARPETA', attendance: 8, status: 'APROBADO' },
+      { no: 13, name: 'INGRID VIVIANA', surname: 'GONZALEZ VALENCIA', attendance: 8, status: 'APROBADO' },
+      { no: 14, name: 'INGRID YULIANA', surname: 'VITOVIZ ESTUPIÑAN', attendance: 10, status: 'APROBADO' },
+      { no: 15, name: 'JHON NEISON', surname: 'MORENO CORTES', attendance: 10, status: 'APROBADO' },
+      { no: 16, name: 'KAREN TATIANA', surname: 'ALMARIO QUINTERO', attendance: 8, status: 'APROBADO' },
+      { no: 17, name: 'KAREN TATIANA', surname: 'HORTA HUERTAS', attendance: 10, status: 'APROBADO' },
+      { no: 18, name: 'LAURA DANIELA', surname: 'TOLEDO GIRALDO', attendance: 10, status: 'APROBADO' },
+      { no: 19, name: 'MAIDY LISETH', surname: 'PINEDA HERNÁNDEZ', attendance: 8, status: 'APROBADO' },
+      { no: 20, name: 'MARIA DEL MAR', surname: 'MAYORCA RUBIANO', attendance: 10, status: 'APROBADO' },
+      { no: 21, name: 'MARÍA JOSÉ', surname: 'PÉREZ VALDERRAMA', attendance: 10, status: 'APROBADO' },
+      { no: 22, name: 'MARIA VALENTINA', surname: 'MORALES TORO', attendance: 10, status: 'APROBADO' },
+      { no: 23, name: 'NOHEMI', surname: 'JIMÉNEZ AGUIAR', attendance: 0, status: 'NO APROBADO' },
+      { no: 24, name: 'PAOLA', surname: 'SARRIA TRUJILLO', attendance: 0, status: 'NO APROBADO' },
+      { no: 25, name: 'PAOLA ANDREA', surname: 'ORTIZ LÓPEZ', attendance: 0, status: 'NO APROBADO' },
+      { no: 26, name: 'PAULA LISNEY', surname: 'ASTUDILLO AROS', attendance: 10, status: 'APROBADO' },
+      { no: 27, name: 'SANDRA PATRICIA', surname: 'ITAZ VELARDE', attendance: 9, status: 'APROBADO' },
+      { no: 28, name: 'VIVIAM ALEJANDRA', surname: 'SÁNCHEZ ZAMBRANO', attendance: 8, status: 'APROBADO' },
+      { no: 29, name: 'YERSON DAVID', surname: 'GOMEZ PORTILLA', attendance: 0, status: 'NO APROBADO' },
+      { no: 30, name: 'YULIANA', surname: 'SUAREZ BERMEO', attendance: 2, status: 'NO APROBADO' },
+      { no: 31, name: 'ZAIDY LORENA', surname: 'FIERRO SERRANO', attendance: 8, status: 'APROBADO' }
+    ];
+
+    let currentFilter = 'all';
+    let currentSlide = 1;
+    const totalSlides = 6;
+
+    // Render Table Rows
+    function renderTable(data) {
+      const tbody = document.getElementById('tableBody');
+      tbody.innerHTML = '';
+
+      data.forEach(item => {
+        const pct = (item.attendance / 10) * 100;
+        let fillClass = 'high';
+        if (pct < 80) fillClass = 'low';
+        else if (pct < 100) fillClass = 'medium';
+
+        const row = document.createElement('tr');
+        row.innerHTML = `
+          <td><strong>${item.no}</strong></td>
+          <td>
+            <div style="font-weight: 700;">${item.name} ${item.surname}</div>
+          </td>
+          <td><strong>${item.attendance}</strong> / 10</td>
+          <td>
+            <div class="progress-bar-container">
+              <div class="progress-bar-bg">
+                <div class="progress-bar-fill ${fillClass}" style="width: ${pct}%;"></div>
+              </div>
+              <span class="progress-text">${pct}%</span>
+            </div>
+          </td>
+          <td>
+            <span class="badge ${item.status === 'APROBADO' ? 'badge-approved' : 'badge-failed'}">
+              <i class="fa-solid ${item.status === 'APROBADO' ? 'fa-circle-check' : 'fa-circle-xmark'}"></i>
+              ${item.status}
+            </span>
+          </td>
+        `;
+        tbody.appendChild(row);
+      });
+    }
+
+    // Filter Table
+    function filterTable(filter, btn) {
+      currentFilter = filter;
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      applyFilters();
+    }
+
+    // Search Table
+    function searchTable() {
+      applyFilters();
+    }
+
+    function applyFilters() {
+      const q = document.getElementById('searchInput').value.toLowerCase();
+      const filtered = studentsData.filter(item => {
+        const matchFilter = currentFilter === 'all' || item.status === currentFilter;
+        const matchQuery = (item.name + ' ' + item.surname).toLowerCase().includes(q);
+        return matchFilter && matchQuery;
+      });
+      renderTable(filtered);
+    }
+
+    // Slide Grids Population
+    function populateSlideGrids() {
+      const appGrid = document.getElementById('approvedSlideGrid');
+      const failGrid = document.getElementById('failedSlideGrid');
+      
+      appGrid.innerHTML = '';
+      failGrid.innerHTML = '';
+
+      studentsData.forEach(s => {
+        const card = document.createElement('div');
+        card.className = `student-card ${s.status === 'APROBADO' ? 'approved' : 'failed'}`;
+        card.innerHTML = `
+          <div>
+            <div class="student-name">${s.no}. ${s.name} ${s.surname}</div>
+            <div class="student-sub">Asistencias: ${s.attendance}/10 (${s.attendance * 10}%)</div>
+          </div>
+          <span class="badge ${s.status === 'APROBADO' ? 'badge-approved' : 'badge-failed'}">
+            ${s.status}
+          </span>
+        `;
+
+        if (s.status === 'APROBADO') {
+          appGrid.appendChild(card);
+        } else {
+          failGrid.appendChild(card);
+        }
+      });
+    }
+
+    // Tab Switching
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+      document.querySelectorAll('.nav-tab-btn').forEach(el => el.classList.remove('active'));
+
+      document.getElementById(`tab-${tabId}`).classList.add('active');
+      event.currentTarget.classList.add('active');
+    }
+
+    // Slide Controls
+    function changeSlide(direction) {
+      currentSlide += direction;
+      if (currentSlide < 1) currentSlide = 1;
+      if (currentSlide > totalSlides) currentSlide = totalSlides;
+
+      document.querySelectorAll('.slide-step').forEach(el => el.classList.remove('active'));
+      document.getElementById(`slide-${currentSlide}`).classList.add('active');
+
+      document.getElementById('slideIndicator').innerText = `Diapositiva ${currentSlide} de ${totalSlides}`;
+      document.getElementById('prevBtn').disabled = currentSlide === 1;
+      document.getElementById('nextBtn').disabled = currentSlide === totalSlides;
+    }
+
+    // Keyboard support for presentation mode
+    document.addEventListener('keydown', (e) => {
+      const slidesTab = document.getElementById('tab-slides');
+      if (slidesTab.classList.contains('active')) {
+        if (e.key === 'ArrowRight' || e.key === 'Space') {
+          changeSlide(1);
+        } else if (e.key === 'ArrowLeft') {
+          changeSlide(-1);
+        }
+      }
+    });
+
+    // Theme Toggle
+    function toggleTheme() {
+      const body = document.body;
+      const themeIcon = document.getElementById('theme-icon');
+      if (body.getAttribute('data-theme') === 'light') {
+        body.removeAttribute('data-theme');
+        themeIcon.className = 'fa-solid fa-moon';
+      } else {
+        body.setAttribute('data-theme', 'light');
+        themeIcon.className = 'fa-solid fa-sun';
+      }
+    }
+
+    // Charts Initialization
+    function initCharts() {
+      // 1. Approval Pie Chart
+      const ctx1 = document.getElementById('approvalChart').getContext('2d');
+      new Chart(ctx1, {
+        type: 'doughnut',
+        data: {
+          labels: ['Aprobados (26)', 'No Aprobados (5)'],
+          datasets: [{
+            data: [26, 5],
+            backgroundColor: ['#10b981', '#ef4444'],
+            borderWidth: 0,
+            hoverOffset: 6
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              position: 'bottom',
+              labels: { color: '#94a3b8', font: { family: 'Plus Jakarta Sans', weight: '600' } }
+            }
+          },
+          cutout: '70%'
+        }
+      });
+
+      // 2. Attendance Distribution Bar Chart
+      const attendanceCounts = { '10 Sesiones': 17, '9 Sesiones': 2, '8 Sesiones': 7, '2 Sesiones': 1, '0 Sesiones': 4 };
+      const ctx2 = document.getElementById('attendanceChart').getContext('2d');
+      new Chart(ctx2, {
+        type: 'bar',
+        data: {
+          labels: Object.keys(attendanceCounts),
+          datasets: [{
+            label: 'Cantidad de Aprendices',
+            data: Object.values(attendanceCounts),
+            backgroundColor: ['#10b981', '#10b981', '#38bdf8', '#ef4444', '#ef4444'],
+            borderRadius: 8
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false }
+          },
+          scales: {
+            y: {
+              beginAtZero: true,
+              ticks: { stepSize: 2, color: '#94a3b8' },
+              grid: { color: 'rgba(255, 255, 255, 0.05)' }
+            },
+            x: {
+              ticks: { color: '#94a3b8' },
+              grid: { display: false }
+            }
+          }
+        }
+      });
+    }
+
+    // On Load
+    window.addEventListener('DOMContentLoaded', () => {
+      renderTable(studentsData);
+      populateSlideGrids();
+      initCharts();
+    });
+  </script>
+</body>
+</html>
